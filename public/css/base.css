@@ -1,0 +1,22 @@
+:root{color-scheme:dark;--bg:#11141b;--panel:#1b202a;--panel2:#222936;--text:#f0f2f6;--muted:#a9b3c5;--border:#394353;--accent:#b4c8f7;--good:#81d1ab;--bad:#f5a0a5;--focus:#b4c8f7;font-family:system-ui,-apple-system,Segoe UI,sans-serif;font-size:16px;line-height:1.5}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);min-height:100vh}a{color:var(--accent)}button,input,select{font:inherit}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.48}button:focus-visible,input:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}input{min-width:0;width:100%;padding:.75rem .85rem;color:var(--text);background:var(--bg);border:1px solid var(--border);border-radius:.5rem}h1,h2,h3,p{margin:0}h1{font-size:clamp(1.7rem,4vw,2.4rem);line-height:1.12}h2{font-size:1.1rem}h3{font-size:1rem}small,.muted{color:var(--muted)}[hidden]{display:none!important}.shell{max-width:980px;margin:0 auto;padding:1.5rem 1rem 3rem;display:grid;gap:1rem}.topbar{max-width:980px;margin:auto;padding:1.1rem 1rem;display:flex;align-items:center;justify-content:space-between;gap:1rem;border-bottom:1px solid var(--border)}.brand{text-decoration:none;color:var(--text);font-weight:850;letter-spacing:.13em}.brand span{font-size:.65rem;color:var(--muted);letter-spacing:.07em}.connection{font-size:.8rem;color:var(--muted);text-align:right}.connection.online{color:var(--good)}.connection.offline{color:var(--bad)}.notice{position:fixed;bottom:1rem;left:50%;transform:translateX(-50%);width:min(92vw,700px);padding:.9rem 1rem;border:1px solid var(--border);border-radius:.6rem;background:#303a4b;box-shadow:0 6px 24px #0006;z-index:5;overflow-wrap:anywhere}.notice.error{border-color:var(--bad);color:var(--bad)}
+body {
+    transition: background-color 650ms ease;
+}
+
+body[data-phase="night"] {
+    background-color: #000;
+}
+
+body[data-phase="day"],
+body[data-phase="night-results"],
+body[data-phase="vote-results"],
+body[data-phase="voting"] {
+    background-color: #3a3a3a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body {
+        transition: none;
+    }
+}

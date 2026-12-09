@@ -1,0 +1,10 @@
+import { createServer } from 'node:http';
+import { MafiaServer } from './application/mafia-server.js';
+import { createHttpApp } from './transport/http.js';
+import { attachSocketServer } from './transport/socket.js';
+let io;
+const core = new MafiaServer({ publish: (connectionId,state) => io.to(connectionId).emit('state',state) });
+const http = createServer(createHttpApp(core));
+io = attachSocketServer(http,core);
+const port = Number(process.env.PORT ?? 3000);
+http.listen(port,'127.0.0.1',() => console.log(`Mafia listening on http://127.0.0.1:${port}`));
